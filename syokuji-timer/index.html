@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>食事タイマー</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>食事タイマー</h1>
+      <nav>
+        <button class="tab-btn active" data-tab="timer">タイマー</button>
+        <button class="tab-btn" data-tab="today">今日</button>
+        <button class="tab-btn" data-tab="monthly">月間</button>
+      </nav>
+    </header>
+
+    <!-- タイマータブ -->
+    <section id="tab-timer" class="tab active">
+      <div id="timer-display">00:00:00</div>
+      <div id="timer-status">準備完了</div>
+      <button id="main-btn" class="btn-start">食事スタート</button>
+      <div id="today-summary">
+        <span>本日の合計：</span><span id="today-total">0</span> 分
+      </div>
+    </section>
+
+    <!-- 今日のタイムラインタブ -->
+    <section id="tab-today" class="tab">
+      <h2>今日の食事タイムライン</h2>
+      <div id="timeline-container">
+        <canvas id="timeline-chart"></canvas>
+      </div>
+      <div id="sessions-list"></div>
+    </section>
+
+    <!-- 月間グラフタブ -->
+    <section id="tab-monthly" class="tab">
+      <h2>月間 食事時間グラフ</h2>
+      <div id="monthly-nav">
+        <button id="prev-month">&#9664;</button>
+        <span id="month-label"></span>
+        <button id="next-month">&#9654;</button>
+      </div>
+      <div id="monthly-container">
+        <canvas id="monthly-chart"></canvas>
+      </div>
+      <div id="monthly-stats"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
